@@ -9,7 +9,7 @@ long_description = (
 
 setup(
     name="collective.js.tooltipster",
-    version="2.0",
+    version="2.1.dev0",
     description="Plone integration of tooltipster jquery plugin",
     long_description=long_description,
     # Get more from http://pypi.python.org/pypi?%3Aaction=list_classifiers
