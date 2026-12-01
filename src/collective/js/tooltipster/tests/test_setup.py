@@ -86,7 +86,14 @@ class TestSetup(unittest.TestCase):
                 helper.load_async,
                 helper.load_defer,
             ),
-            (True, RESOURCE + "tooltipster_helper.js", None, "plone", False, False),
+            (
+                True,
+                RESOURCE + "tooltipster_helper.js",
+                None,
+                "collective.js.tooltipster.base",
+                False,
+                False,
+            ),
         )
 
     def test_theme_bundles(self):
