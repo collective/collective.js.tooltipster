@@ -9,6 +9,12 @@ Plone integration of Tooltipster jQuery plugin (https://calebjacob.github.io/too
 
 Version 4.2.6
 
+Versions
+******** 
+
+- Version 2.x is for Plone 6+ only
+- Version 1.x is for Plone 4
+
 Themes
 ****** 
 
