@@ -1,9 +1,8 @@
 *** Settings ***
-Documentation  collective.js.tooltipster keywords, built on the ui_plone${PLONE_MAJOR}.robot keywords.
-...            Robot Framework 3.0 syntax (shared with the Plone 4.3 environment).
-...            The helper is called in the Plone 4 positional order of every caller:
-...            tooltipster_helper(selector, view_name, data_parameters, options).
-Resource  ui_plone${PLONE_MAJOR}.robot
+Documentation  collective.js.tooltipster keywords.
+Resource  plone/app/robotframework/selenium.robot
+Resource  plone/app/robotframework/keywords.robot
+Library  Remote  ${PLONE_URL}/RobotRemote
 
 
 *** Variables ***
@@ -37,7 +36,7 @@ Add a tooltip target
     ...  target.setAttribute('data-name', '${name}');
     ...  if ('${base_url}') {target.setAttribute('data-base_url', '${base_url}');}
     ...  if ('${delay}') {target.setAttribute('data-delay', '${delay}');}
-    ...  var content = document.getElementById('${CONTENT_ID}');
+    ...  var content = document.getElementById('content');
     ...  content.insertBefore(target, content.firstChild);
 
 Change the data-name of the target
@@ -45,7 +44,7 @@ Change the data-name of the target
     Execute javascript  document.getElementById('${id}').setAttribute('data-name', '${name}');
 
 Call the tooltipster helper
-    [Documentation]  Plone 4 positional order. data_parameters and options are JS literals.
+    [Documentation]  data_parameters and options are JS literals
     [Arguments]  ${id}  ${data_parameters}=['name']  ${options}={}  ${view_name}=${VIEW_NAME}
     Execute javascript  tooltipster_helper('[id="${id}"]', '${view_name}', ${data_parameters}, ${options});
 
@@ -78,6 +77,9 @@ The tooltip shows the page without the site layout
     [Arguments]  ${title}
     Wait until element contains  css=.tooltipster-base h1  ${title}
     Page should not contain element  css=.tooltipster-base #portal-header
+
+Move the mouse to the site logo
+    Mouse over  css=#portal-logo
 
 Every tooltip is closed
     Wait until page does not contain element  ${TOOLTIP}

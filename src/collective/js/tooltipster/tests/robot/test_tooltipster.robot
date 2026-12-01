@@ -1,6 +1,5 @@
 *** Settings ***
-Documentation  Tooltips of tooltipster_helper as its Plone 4 callers use them. Version-independent:
-...            Plone selectors are in ui_plone*.robot.
+Documentation  Tooltips of tooltipster_helper as its callers use them.
 Resource  tooltipster.robot
 Test Setup  Open a manager browser on a document
 Test Teardown  Close all browsers
@@ -32,7 +31,7 @@ Without data-base_url on a page opened with its view URL
     Add a tooltip target  bob  Bob
     Call the tooltipster helper  bob
     Hover the target  bob
-    The tooltip on a page opened with its view URL shows  ${DOC_TITLE}  Hello Bob from ${DOC_TITLE}
+    The visible text of the tooltip is  Hello Bob from ${DOC_TITLE}
 
 A page of the site is loaded without the site layout
     Add a tooltip target  alice  Alice  base_url=${DOC_URL}
@@ -57,6 +56,12 @@ The theme option sets the theme of the tooltip
     Hover the target  alice
     The tooltip shows  Hello Alice from ${DOC_TITLE}
     The tooltip has the class  tooltipster-light
+
+The view_content_selector option shows only the matching part of the view
+    Add a tooltip target  alice  Alice  base_url=${DOC_URL}
+    Call the tooltipster helper  alice  options={view_content_selector: '.tt-name'}
+    Hover the target  alice
+    The tooltip shows  Alice
 
 The functionReady_callback option is called once the content is loaded
     Add a tooltip target  alice  Alice  base_url=${DOC_URL}
